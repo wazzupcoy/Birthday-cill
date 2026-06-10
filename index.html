@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Special Girl</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #7e2020; /* Warna cokelat kotak catur */
+            --bg-light: #FFFBF4; /* Warna putih gading kotak catur */
+            --text-color: #5b0101;
+            --accent-color: #8C2F2F;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Background Motif Catur */
+        .checkerboard {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                linear-gradient(45deg, var(--bg-dark) 25%, transparent 25%), 
+                linear-gradient(-45deg, var(--bg-dark) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, var(--bg-dark) 75%), 
+                linear-gradient(-45deg, transparent 75%, var(--bg-dark) 75%);
+            background-size: 160px 160px; /* Ukuran kotak catur */
+            background-position: 0 0, 0 80px, 80px -80px, -80px 0;
+            background-color: var(--bg-light);
+            z-index: 1;
+            opacity: 0.95;
+        }
+
+        /* Wrapper Slide Utama */
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 850px;
+            height: 80vh;
+            max-height: 500px;
+            z-index: 10;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Tipografi Cursive/Script */
+        .script-text {
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-color);
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(255,251,244,0.8);
+            margin: 15px 0;
+        }
+
+        .dark-script-text {
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-color);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Tombol Kembali */
+        .btn-back {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--bg-light);
+            border: 4px solid var(--text-color);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+            transition: 0.2s;
+            z-index: 100;
+            text-decoration: none;
+        }
+        .btn-back:hover { transform: scale(1.1); }
+
+        /* --- SLIDE 1: KADO & SHADOW --- */
+        .gift-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .gift-box {
+            width: 180px;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+            z-index: 2;
+        }
+        /* Efek Elemen Bayangan di Bawah Kado */
+        .gift-container::after {
+            content: "";
+            position: absolute;
+            bottom: -10px; /* Jarak bayangan di bawah kado */
+            width: 140px;   /* Lebar bayangan sedikit lebih kecil dari kado */
+            height: 16px;
+            background: rgba(0, 0, 0, 0.25); /* Warna shadow halus */
+            border-radius: 50%;
+            filter: blur(6px); /* Efek blur biar natural */
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            z-index: 1;
+        }
+        /* Animasi Kado & Shadow saat Hover */
+        .gift-container:hover .gift-box { 
+            transform: scale(1.1) translateY(-10px) rotate(3deg); /* Kado naik sedikit */
+        }
+        .gift-container:hover::after {
+            transform: scale(0.95); /* Shadow mengecil saat kado menjauh */
+            opacity: 0.10;          /* Shadow memudar saat kado naik */
+        }
+
+        /* --- SLIDE 2: MENU GRID --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .menu-item {
+            width: 110px;
+            height: 110px;
+            background: var(--bg-light);
+            border: 4px solid var(--text-color);
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px; 
+            transition: 0.2s;
+        }
+        .menu-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+        }
+        .menu-item:hover { transform: scale(1.08); background: #FFF5E4; }
+
+        /* --- SLIDE 3: COLLAGE GALERI FOTO --- */
+        .collage-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .photo-frame {
+            position: absolute;
+            background: white;
+            padding: 8px 8px 25px 8px;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            border: 1px solid #ddd;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .p1 { width: 140px; height: 160px; top: 5%; left: 5%; transform: rotate(-10deg); }
+        .p2 { width: 220px; height: 180px; top: 25%; left: 30%; transform: rotate(2deg); z-index: 5; }
+        .p3 { width: 100px; height: 110px; top: 5%; right: 35%; transform: rotate(5deg); }
+        .p4 { width: 140px; height: 160px; top: 5%; right: 5%; transform: rotate(15deg); }
+        .p5 { width: 260px; height: 120px; bottom: 5%; left: 10%; transform: rotate(-3deg); }
+        .p6 { width: 130px; height: 150px; bottom: 5%; right: 15%; transform: rotate(8deg); }
+
+        /* --- PANEL KONTEN KARTU --- */
+        .card-panel {
+            background: var(--bg-light);
+            border: 5px solid var(--text-color);
+            border-radius: 15px;
+            width: 95%;
+            height: 85%;
+            display: flex;
+            padding: 25px;
+            position: relative;
+            text-align: left;
+        }
+
+        /* --- SLIDE 4: PEMUTAR MUSIK --- */
+        .music-left { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            border-right: 3px dashed var(--text-color); 
+            padding-right: 15px;
+        }
+        .music-right { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center; 
+            padding-left: 15px;
+        }
+
+        .vinyl-wrapper {
+            position: relative;
+            width: 190px; 
+            height: 190px;
+        }
+        .vinyl { 
+            width: 100%; 
+            height: 100%;
+            animation: spin 6s linear infinite; 
+            animation-play-state: paused; 
+        }
+        .vinyl.playing {
+            animation-play-state: running;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .music-btn {
+            margin-top: 15px;
+            padding: 10px 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--bg-light);
+            background-color: var(--text-color);
+            border: 3px solid var(--text-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.15);
+        }
+        .music-btn:hover {
+            transform: scale(1.05);
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        /* --- SLIDE 5: BUNGALOW / WISHES --- */
+        .flower-left { flex: 1.3; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+        .flower-right { flex: 0.7; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .wish-bar {
+            background: var(--accent-color);
+            color: var(--bg-light);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: 'Poppins', sans-serif;
+            border: 2px solid var(--bg-light);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* --- SLIDE 6: KUE ULANG TAHUN --- */
+        .cake-img { width: 220px; cursor: pointer; transition: 0.3s; }
+        .cake-img:hover { transform: scale(1.05); }
+
+        /* --- SLIDE 7: SURAT RAHASIA --- */
+        .letter-box {
+            border: 3px double var(--accent-color);
+            padding: 20px;
+            height: 100%;
+            width: 100%;
+            overflow-y: auto;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           TAMBAHAN CODE OPTIMASI RESPONSIVE LAYAR HP (MEDIA QUERIES)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            /* Perkecil skala background catur di layar HP */
+            .checkerboard {
+                background-size: 100px 100px;
+                background-position: 0 0, 0 50px, 50px -50px, -50px 0;
+            }
+
+            /* Sesuaikan ukuran container utama di HP */
+            .slide {
+                width: 95%;
+                height: 85vh;
+                max-height: none;
+                padding: 15px 10px;
+            }
+
+            /* Responsive Typography */
+            .script-text { font-size: 1.8rem; }
+            .dark-script-text { font-size: 1.5rem; }
+            .slide h2.script-text { font-size: 1.3rem !important; }
+
+            /* Ukuran Kado & Shadow */
+            .gift-box { width: 130px; }
+            .gift-container::after { width: 100px; height: 12px; }
+
+            /* Menu Grid di HP dibuat sedikit lebih compact */
+            .menu-grid { gap: 15px; }
+            .menu-item { width: 90px; height: 90px; padding: 10px; }
+
+            /* CARD PANEL: Diubah dari Row (Sampingan) menjadi Column (Atas-bawah) */
+            .card-panel {
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 15px;
+                overflow-y: auto;
+            }
+
+            /* Pemutar Musik Mode HP */
+            .music-left {
+                border-right: none;
+                border-bottom: 3px dashed var(--text-color);
+                padding-right: 0;
+                padding-bottom: 12px;
+                margin-bottom: 12px;
+                width: 100%;
+            }
+            .music-right { padding-left: 0; width: 100%; }
+            .vinyl-wrapper { width: 130px; height: 130px; }
+            .music-btn { margin-top: 8px; padding: 8px 20px; font-size: 0.9rem; }
+
+            /* Bagian Wishes & Bunga Mode HP */
+            .flower-left { order: 2; width: 100%; gap: 6px; }
+            .flower-right { order: 1; width: 100%; margin-bottom: 10px; }
+            .flower-right img { width: 85px !important; }
+            .wish-bar { font-size: 0.75rem; padding: 8px 12px; text-align: center; }
+
+            /* Kue Ulang Tahu */
+            .cake-img { width: 150px; }
+
+            /* Surat Rahasia */
+            .letter-box { padding: 10px; font-size: 0.85rem; }
+
+            /* COLLAGE GALERI FOTO: Diubah jadi Grid Vertikal Scrollable biar ga berantakan */
+            #slide-galeri {
+                height: 85vh !important;
+                max-width: 95% !important;
+                overflow-y: auto !important;
+                display: none; 
+            }
+            #slide-galeri.active {
+                display: block; /* Agar fungsi scrollbar vertikal aktif sempurna */
+            }
+            .collage-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                position: static;
+                width: 100%;
+                height: auto;
+                padding: 10px 5px 80px 5px; /* Bottom padding agar tidak tertutup tombol back */
+            }
+            .photo-frame {
+                position: static !important; /* Matikan koordinat absolute bawaan desktop */
+                width: 100% !important;
+                height: 130px !important;
+                transform: none !important; /* Hilangkan efek miring di HP biar rapi */
+                padding: 5px 5px 15px 5px;
+                box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+            }
+
+            /* Penyesuaian Tombol Kembali di HP */
+            .btn-back {
+                bottom: 15px;
+                right: 15px;
+                width: 42px;
+                height: 42px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="checkerboard"></div>
+
+    <audio id="music-audio" src="musik.mp3" loop></audio>
+
+    <div class="slide active" id="slide-1">
+        <h1 class="script-text">Happy Birthday, My Special Girl.</h1>
+        <div class="gift-container">
+            <img src="kado.png" alt="Kado" class="gift-box" onclick="goToSlide('slide-2')">
+        </div>
+        <h2 class="script-text" style="font-size: 2rem;">You Have a Surprise Waiting for you</h2>
+    </div>
+
+    <div class="slide" id="slide-2">
+        <div class="menu-grid">
+            <div class="menu-item" onclick="goToSlide('slide-galeri')"><img src="polaroid.png" alt="Galeri"></div>
+            <div class="menu-item" onclick="goToSlide('slide-musik')"><img src="note.png" alt="Musik"></div>
+            <div class="menu-item" onclick="goToSlide('slide-bunga')"><img src="bucket-bunga.png" alt="Bunga"></div>
+            <div class="menu-item" onclick="goToSlide('slide-kue')"><img src="cake.png" alt="Kue"></div>
+        </div>
+        <h2 class="script-text" style="margin-top: 30px;">Click to Proceed!</h2>
+    </div>
+
+    <div class="slide" id="slide-galeri">
+        <div class="collage-container">
+            <div class="photo-frame p1"><img src="foto1.jpeg" alt="Foto 1"></div>
+            <div class="photo-frame p2"><img src="foto2.jpeg" alt="Foto 2"></div>
+            <div class="photo-frame p3"><img src="foto3.jpeg" alt="Foto 3"></div>
+            <div class="photo-frame p4"><img src="foto4.jpeg" alt="Foto 4"></div>
+            <div class="photo-frame p5"><img src="foto5.jpeg" alt="Foto 5"></div>
+            <div class="photo-frame p6"><img src="foto6.jpeg" alt="Foto 6"></div>
+        </div>
+        <button class="btn-back" onclick="goToSlide('slide-2')">←</button>
+    </div>
+
+    <div class="slide" id="slide-musik">
+        <div class="card-panel">
+            <div class="music-left">
+                <div class="vinyl-wrapper">
+                    <img src="Vinyl.png" id="vinyl-disc" class="vinyl" alt="Vinyl">
+                </div>
+            </div>
+            <div class="music-right">
+                <h3 class="dark-script-text" style="font-size: 2.3rem; margin-bottom: 5px;">Now Playing</h3>
+                <h4 style="color: var(--text-color); font-family: 'Poppins', sans-serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 5px;">Line Without a Hook</h4>
+                <p style="color: var(--text-color); font-size: 0.8rem; opacity: 0.7; font-weight: 600; margin-bottom: 10px;">Special Playlist for You</p>
+                
+                <button class="music-btn" id="play-pause-btn" onclick="toggleMusic()">▶ Play</button>
+            </div>
+        </div>
+        <button class="btn-back" onclick="goToSlide('slide-2')">←</button>
+    </div>
+
+    <div class="slide" id="slide-bunga">
+        <div class="card-panel">
+            <div class="flower-left">
+                <div class="wish-bar">Wishing you peace, growth, and happiness.</div>
+                <div class="wish-bar">Keep shining in your own way.</div>
+                <div class="wish-bar">May you become everything you dream of.</div>
+                <div class="wish-bar">May your future be worth the wait.</div>
+                <div class="wish-bar">May your efforts bloom into something beautiful.</div>
+            </div>
+            <div class="flower-right">
+                <img src="bucket-bunga.png" alt="Bunga" style="width: 130px;">
+                <h3 class="dark-script-text" style="font-size: 1.8rem; margin-top:10px;">Flowers for You</h3>
+            </div>
+        </div>
+        <button class="btn-back" onclick="goToSlide('slide-2')">←</button>
+    </div>
+
+    <div class="slide" id="slide-kue">
+        <div class="card-panel" style="flex-direction: column; align-items: center; justify-content: center;">
+            <img src="cake.png" id="cake" class="cake-img" onclick="blowCandle()" alt="Cake">
+            <h3 class="dark-script-text" id="cake-instruction" style="margin-top: 15px;">Make a Wish</h3>
+        </div>
+        <button class="btn-back" onclick="goToSlide('slide-2')">←</button>
+    </div>
+
+    <div class="slide" id="slide-surat">
+        <div class="card-panel">
+            <div class="letter-box">
+                <h2 class="dark-script-text" style="text-align: center; font-size:2.5rem; margin-bottom:15px;">Happy Birth Day, Cil !!</h2>
+                <p>I hope this year brings you closer to everything you've been working for. May your days be filled with good people, good memories, and moments that make life feel a little lighter. You've always been stronger than you think, even when life gets messy and exhausting. So keep going, one step at a time.</p>
+                <br>
+                <p>Take care of yourself, be kind to yourself, and don't forget to enjoy the little things along the way.</p>
+                <br>
+                <p style="text-align: center; font-size:1.2rem; margin-top:15px;">May your future be worth the wait.<br><strong>Happy 22nd Birthday. 🎂</strong></p>
+            </div>
+        </div>
+        <button class="btn-back" onclick="goToSlide('slide-2')">←</button>
+    </div>
+
+    <script>
+        const musicAudio = document.getElementById('music-audio');
+        const vinylDisc = document.getElementById('vinyl-disc');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+
+        function goToSlide(slideId) {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.getElementById(slideId).classList.add('active');
+        }
+
+        function toggleMusic() {
+            if (musicAudio.paused) {
+                musicAudio.play();
+                vinylDisc.classList.add('playing');
+                playPauseBtn.innerHTML = "⏸ Pause";
+            } else {
+                musicAudio.pause();
+                vinylDisc.classList.remove('playing');
+                playPauseBtn.innerHTML = "▶ Play";
+            }
+        }
+
+        function blowCandle() {
+            const cake = document.getElementById('cake');
+            const instruction = document.getElementById('cake-instruction');
+            
+            cake.src = 'cake.png'; 
+            instruction.innerHTML = "I hope your wish comes true. ❤️";
+            
+            setTimeout(() => {
+                goToSlide('slide-surat');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
